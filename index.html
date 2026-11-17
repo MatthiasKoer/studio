@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 h1{font-size:30px;font-weight:600;letter-spacing:-.4px;margin:6px 0 14px}
 h2{font-size:20px;font-weight:600;margin:0}
-.wrap{padding:12px 16px 130px;max-width:640px;margin:0 auto}
+.wrap{padding:12px 16px calc(220px + var(--safe-bot));max-width:640px;margin:0 auto}
 .card{background:var(--card);border-radius:14px;padding:14px}
 .card+.card{margin-top:12px}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--tx2)}
@@ -90,6 +90,8 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 
 #restbar{position:fixed;left:0;right:0;bottom:calc(50px + var(--safe-bot));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 16px;z-index:39;display:none;transform:translateZ(0);will-change:transform;contain:layout paint}
 #restbar.show{display:block}
+/* Während getippt wird (Tastatur offen): Timer- und Tab-Leiste ausblenden – iOS verschiebt fixierte Leisten sonst über die Felder */
+body.kbd #restbar.show,body.kbd .tabbar{display:none}
 #restclock{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;color:var(--blue)}
 #restbar.over #restclock{color:var(--green)}
 .bar{height:4px;background:var(--line);border-radius:2px;margin-top:9px;overflow:hidden}
@@ -180,7 +182,7 @@ label.lbl{display:block;font-size:13px;color:var(--tx2);margin:14px 0 5px}
 /* ---------- Speicher ---------- */
 
 const KEY = "studio.data.v1";
-const APP_VERSION = "2026-11-08 · 18:40";
+const APP_VERSION = "2026-11-17 · 21:00";
 let D = null;
 
 const DEFAULTS = () => ({
@@ -905,7 +907,18 @@ function paintTabs(){
 
 /* ---------- Rendern ---------- */
 
+/* Fokussiertes Eingabefeld wiederfinden, falls die Ansicht neu gezeichnet wird */
+function focusSel(el){
+  if(!el || !el.matches || !el.matches("#app input")) return null;
+  for(const a of ["data-w","data-r","data-sw","data-sr"]) if(el.hasAttribute(a)) return `[${a}="${el.getAttribute(a)}"]`;
+  return el.id ? "#" + el.id : null;
+}
+let lastTab = null;
 function render(){
+  /* Scrollposition und Fokus halten: ein Neuzeichnen (z. B. Ende einer Haltezeit) darf nicht ans Seitenende springen */
+  const y = window.scrollY, sameTab = lastTab === tab; lastTab = tab;
+  const f = document.activeElement, fsel = focusSel(f);
+  if(fsel && f.onchange) f.onchange();   /* angefangene Eingabe vorher übernehmen */
   paintTabs();
   const app = document.getElementById("app");
   if(tab === "train") app.innerHTML = D.active ? viewWorkout() : viewPicker();
@@ -915,7 +928,29 @@ function render(){
   else app.innerHTML = viewPlans();
   bind();
   if(D.active) hydrateThumbs();
+  if(sameTab && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  if(fsel){
+    const el = document.querySelector(fsel);
+    if(el){ el.focus({ preventScroll: true }); const n = el.value.length; try{ el.setSelectionRange(n, n); }catch(e){} }
+  }
 }
+
+/* Tastatur-Modus + Schutz gegen Sprünge beim Antippen eines Feldes (iOS) */
+const isTypeField = el => el && el.matches && el.matches("input:not([type=checkbox]):not([type=file]):not([type=radio]),textarea");
+function keepVisible(el){
+  if(document.activeElement !== el) return;
+  const vv = window.visualViewport, top = vv ? vv.offsetTop : 0, h = vv ? vv.height : window.innerHeight;
+  const r = el.getBoundingClientRect();
+  if(r.top - top < 70 || r.bottom - top > h - 20) el.scrollIntoView({ block: "center" });
+}
+document.addEventListener("focusin", e => {
+  if(!isTypeField(e.target)) return;
+  document.body.classList.add("kbd");
+  if(e.target.closest("#app")){ const el = e.target; [120, 400, 800].forEach(t => setTimeout(() => keepVisible(el), t)); }
+});
+document.addEventListener("focusout", () => setTimeout(() => {
+  if(!isTypeField(document.activeElement)) document.body.classList.remove("kbd");
+}, 80));
 
 /* --- Auswahl --- */
 
