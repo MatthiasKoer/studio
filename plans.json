@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-09h",
-  "note": "Rudern einarmig links + rechts sind jetzt eine L/R-Übung (links 12, rechts 10). Dazu: L/R bei Arnold Press und Seitheben, Übungen-Reiter, Beschreibungen, FIVE als Haltezeit, S53 hohes Rudern.",
+  "version": "2026-12-15a",
+  "note": "Pallof Press jetzt mit Gewicht (kg bzw. Stufen) und links/rechts getrennt erfasst.",
   "plans": [
     {
       "name": "Einheit A",
@@ -234,11 +234,12 @@
           "sets": 3,
           "reps": 10,
           "rest": 45,
-          "unit": "seite",
+          "unit": "gewicht",
           "aliases": [
             "Pallof-Press",
             "Paloff Press"
-          ]
+          ],
+          "sides": true
         }
       ]
     }
@@ -321,11 +322,10 @@
       ]
     },
     "Pallof Press": {
-      "text": "Seitlich zum Kabel, Griff vor der Brust nach vorn drücken, 2 Sek halten, Rumpf dreht nicht mit. Gesäß fest, Rippen unten.\n\nWarum: Stabilität gegen Rotation – passt zum diagonalen Muster; kein Hohlkreuz, kein Druck auf den Bauch.",
+      "text": "Seitlich zum Kabel, Griff vor der Brust nach vorn drücken, 2 Sek halten, Rumpf dreht nicht mit. Gesäß fest, Rippen unten. Beide Seiten gleich viel (Rumpf symmetrisch); Gewicht so wählen, dass der Rumpf ruhig bleibt.\n\nWarum: Stabilität gegen Rotation – passt zum diagonalen Muster; kein Hohlkreuz, kein Druck auf den Bauch.",
       "cat": [
         "rumpf"
-      ],
-      "unit": "seite"
+      ]
     },
     "Hohes Rudern Kabelzug": {
       "text": "Am besten sitzend am Latzug mit Seil oder breitem Griff (Ersatz für die MTS High Row im S53). Aufrecht sitzen, nur leicht zurücklehnen, Rippen unten. Erst Schulterblätter nach hinten-unten, dann Ellbogen breit etwa auf Schulterhöhe nach hinten ziehen, Seil Richtung obere Brust/Gesicht. Kopf bleibt in Verlängerung, langsam zurück.\n\nWarum: gleiche Zugrichtung wie die High Row – Rhomboiden und mittlerer Trapez gegen vorgerollte Schultern und Kopf-nach-vorn. Nicht verwechseln mit Lat Pulldown (Zug senkrecht nach unten).",

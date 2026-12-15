@@ -1,4 +1,4 @@
-const CACHE = "studio-v20";
+const CACHE = "studio-v21";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.png"];
 
 /* Immer frisch vom Server laden (HTTP-Cache umgehen), offline aus dem eigenen Cache */

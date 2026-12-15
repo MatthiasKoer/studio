@@ -182,7 +182,7 @@ label.lbl{display:block;font-size:13px;color:var(--tx2);margin:14px 0 5px}
 /* ---------- Speicher ---------- */
 
 const KEY = "studio.data.v1";
-const APP_VERSION = "2026-11-17 · 21:00";
+const APP_VERSION = "2026-12-15 · 19:00";
 let D = null;
 
 const DEFAULTS = () => ({
@@ -446,8 +446,10 @@ function remoteDiff(j){
       const rex = planExercises(rp, lp), target = rex.map(e => e.name);
       const cur = [...new Set((lp.exercises||[]).map(e => ren.get(e.name) || e.name))];
       const changed = rex.filter(re => { const le = (lp.exercises||[]).find(e => (ren.get(e.name)||e.name) === re.name);
-        return le && (le.sets !== re.sets || le.reps !== re.reps || !!le.sides !== !!re.sides || (re.repsL||0) !== (le.repsL||0)); })
-        .map(re => re.name + " → " + re.sets + " × " + (re.sides && re.repsL ? re.repsL + "/" + re.reps : re.reps) + (re.sides ? ", links/rechts getrennt" : ""));
+        return le && (le.sets !== re.sets || le.reps !== re.reps || !!le.sides !== !!re.sides || (re.repsL||0) !== (le.repsL||0)
+          || (re.unit === "gewicht" && !isWeight(le.unit))); })
+        .map(re => re.name + " → " + re.sets + " × " + (re.sides && re.repsL ? re.repsL + "/" + re.reps : re.reps) + (re.sides ? ", links/rechts getrennt" : "")
+          + (re.unit === "gewicht" ? ", mit Gewicht" : ""));
       out.plans.push({ name: lp.name, isNew: false,
         add: target.filter(n => !cur.includes(n)), del: cur.filter(n => !target.includes(n)), changed });
     }
@@ -471,7 +473,10 @@ function applyRemote(j){
       if(rp.mobility) lp.mobility = rp.mobility.slice();
       lp.exercises = planExercises(rp, lp).map(re => {
         const le = old.find(e => e.name === re.name);
-        const unit = re.unit || (le && isWeight(le.unit) ? le.unit : (D.units[re.name] && !isWeight(D.units[re.name]) ? D.units[re.name] : planUnit));
+        /* "gewicht": mit Gewicht erfassen, kg oder Stufen je nach Studio-Plan */
+        if(re.unit === "gewicht" && D.units[re.name] && !isWeight(D.units[re.name])) delete D.units[re.name];
+        const unit = re.unit === "gewicht" ? (le && isWeight(le.unit) ? le.unit : planUnit)
+          : re.unit || (le && isWeight(le.unit) ? le.unit : (D.units[re.name] && !isWeight(D.units[re.name]) ? D.units[re.name] : planUnit));
         unhide(re.name);
         const pe = { id: le ? le.id : uid(), name: re.name, sets: re.sets, reps: re.reps, rest: re.rest, unit };
         if(re.sides) pe.sides = true;
