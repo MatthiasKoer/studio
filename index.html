@@ -101,6 +101,7 @@ body.kbd #restbar.show,body.kbd .tabbar{display:none}
 #restbar.work .bar i{background:var(--amber)}
 .play{background:var(--fill);border-radius:10px;padding:9px 8px;font-size:16px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;width:100%;text-align:center}
 .play.run{color:var(--amber)}
+.play.ok{color:var(--green)}
 .mv{width:30px;height:30px;border-radius:8px;background:var(--fill);color:var(--tx2);font-size:14px;flex:none}
 .mv:disabled{opacity:.3}
 .seg4 button{font-size:14px;padding:8px 2px}
@@ -182,7 +183,7 @@ label.lbl{display:block;font-size:13px;color:var(--tx2);margin:14px 0 5px}
 /* ---------- Speicher ---------- */
 
 const KEY = "studio.data.v1";
-const APP_VERSION = "2026-12-15 · 19:00";
+const APP_VERSION = "2026-12-29 · 21:00";
 let D = null;
 
 const DEFAULTS = () => ({
@@ -489,6 +490,14 @@ function applyRemote(j){
     D.library[t.name] = { text: t.text, images: detail(t.name).images || [] };
     D.repoInfo[t.name] = t.text;
   }
+  /* Laufendes Training: Haltezeiten, die jetzt links/rechts getrennt sind, bekommen gleich beide Timer */
+  const ap = D.active && D.plans.find(p => p.id === D.active.planId);
+  if(ap) for(const ex of D.active.exercises){
+    const pe = ap.exercises.find(e => e.name === ex.name);
+    if(!pe || !pe.sides || ex.sides || exUnit(ex) !== "sek") continue;
+    ex.sides = true; ex.repsL = pe.repsL;
+    ex.sets.forEach(s => { if(!s.done) s.rl = pe.repsL || s.r || ex.reps; });
+  }
   syncMeta(j);
   D.repoVersion = j.version;
   delete D.repoSkipped;
@@ -524,7 +533,7 @@ function openRemoteSheet(){
     <button class="btn ghost" id="remoteskip" style="margin-top:9px">Diesen Stand nicht übernehmen</button>
   `, () => {
     document.getElementById("remoteok").onclick = () => {
-      if(D.active && !confirm("Ein Training läuft gerade. Es bleibt unverändert; die neuen Pläne gelten ab dem nächsten Training. Übernehmen?")) return;
+      if(D.active && !confirm("Ein Training läuft gerade. Eingetragene Werte bleiben, nur Links/rechts-Timer kommen sofort dazu; alles andere gilt ab dem nächsten Training. Übernehmen?")) return;
       applyRemote(j); closeSheet();
     };
     document.getElementById("remoteskip").onclick = () => { D.repoSkipped = j.version; remote = null; save(); closeSheet(); };
@@ -621,13 +630,15 @@ const unitOf = name => (D.units && D.units[name]) || "kg";
 const exUnit = ex => ex.unit || unitOf(ex.name);
 const peUnit = exUnit; /* Übung im Plan: eigene Einheit, sonst globale Voreinstellung */
 const isWeight = u => u === "kg" || u === "stufe";
+/* Links/rechts getrennt geht bei Gewichten und bei Haltezeiten (je Seite ein Timer) */
+const canSides = u => isWeight(u) || u === "sek";
 function setUnit(name, u){
   if(u && u !== "kg" && UNITS.includes(u)) D.units[name] = u; else delete D.units[name];
 }
 function stufe(v){ const r = Math.round(v*10)/10; return "Stufe " + (r === Math.round(r) ? r : de(r.toFixed(1))); }
 const fmtW = (v, u) => u === "stufe" ? stufe(v) : kg(v);
 const hasSides = s => s && (s.wl !== undefined || s.rl !== undefined);
-const fmtSet = (s, u) => u === "sek" ? (s.r||0) + " Sek" : u === "seite" ? (s.r||0) + " / Seite"
+const fmtSet = (s, u) => u === "sek" ? (s.rl !== undefined ? "L " + (s.rl||0) + " · R " + (s.r||0) : (s.r||0)) + " Sek" : u === "seite" ? (s.r||0) + " / Seite"
   : hasSides(s) ? "L " + (s.wl == null ? "–" : fmtW(s.wl, u) + " × " + (s.rl||0)) + " · R " + (s.w == null ? "–" : fmtW(s.w, u) + " × " + (s.r||0))
   : fmtW(s.w, u) + " × " + s.r;
 /* Seiten eines Satzes als Liste [{w,r}] – bei getrennten Seiten links und rechts */
@@ -637,7 +648,7 @@ const unitShort = u => ({stufe:"St.", sek:"Sek", seite:"/Seite"})[u] || "kg";
 const unitLong = u => ({stufe:"Stufe", sek:"Sek", seite:"Wdh./Seite"})[u] || "kg";
 const repsLabel = u => u === "sek" ? "Sekunden pro Satz" : u === "seite" ? "Wiederholungen pro Seite" : "Wiederholungen";
 const planLine = e => { const u = peUnit(e);
-  const lr = e.sides && isWeight(u);
+  const lr = e.sides && canSides(u);
   return e.sets + " × " + (lr && e.repsL && e.repsL !== e.reps ? e.repsL + "/" + e.reps : e.reps)
     + (u === "sek" ? " Sek" : u === "seite" ? " /Seite" : "") + (lr ? " · L/R" : ""); };
 function vol(v){
@@ -676,7 +687,7 @@ function topLevel(ex){
   return v.length ? Math.max.apply(null, v) : 0;
 }
 /* Kennzahl für die Entwicklungskurve: kg-Übungen → 1RM-Schätzung, Stufen-Übungen → höchste Stufe */
-function topReps(ex){ const v = doneSets(ex).map(s => s.r||0); return v.length ? Math.max.apply(null, v) : 0; }
+function topReps(ex){ const v = doneSets(ex).map(s => Math.max(s.r||0, s.rl||0)); return v.length ? Math.max.apply(null, v) : 0; }
 const progress = ex => { const u = exUnit(ex);
   return u === "stufe" ? topLevel(ex) : u === "kg" ? e1rm(ex) : topReps(ex); };
 
@@ -1098,8 +1109,8 @@ function startWorkout(plan){
   if(plan){
     w.exercises = plan.exercises.map(pe => ({
       name: pe.name, unit: peUnit(pe), target: pe.sets, reps: pe.reps, rest: pe.rest,
-      sides: !!(pe.sides && isWeight(peUnit(pe))), repsL: pe.repsL || undefined,
-      sets: prefillSets(pe.name, pe.sets, pe.reps, peUnit(pe), pe.sides && isWeight(peUnit(pe)), pe.repsL) }));
+      sides: !!(pe.sides && canSides(peUnit(pe))), repsL: pe.repsL || undefined,
+      sets: prefillSets(pe.name, pe.sets, pe.reps, peUnit(pe), pe.sides && canSides(peUnit(pe)), pe.repsL) }));
   }
   D.active = w; save(); render();
 }
@@ -1129,6 +1140,13 @@ function viewWorkout(){
   </div>`;
 }
 
+/* Haltetimer einer Seite: kr = "rl" (links) oder "r" (rechts) */
+const sideSecs = (ex, s, kr) => s[kr] || (kr === "rl" && ex.repsL) || ex.reps;
+function sideHoldBtn(ex, s, xi, si, kr){
+  const key = xi + "." + si + "." + kr, run = Rest.running && Rest.key === key;
+  const ok = s.held && s.held[kr];
+  return `<button class="play ${run ? "run" : ok ? "ok" : ""}" data-hold="${key}" aria-label="${kr === "rl" ? "Links" : "Rechts"} halten">${run ? "läuft …" : (ok ? "✓ " : "▶ ") + clock(sideSecs(ex, s, kr))}</button>`;
+}
 function exerciseCard(ex, xi){
   const u = exUnit(ex);
   const prev = lastLog(ex.name, u) || lastLog(ex.name);
@@ -1150,16 +1168,16 @@ function exerciseCard(ex, xi){
       </div>` : ""}
 
     <div style="margin-top:9px">
-      ${ex.sets.map((s,si) => ex.sides && isWeight(u) ? `
+      ${ex.sets.map((s,si) => ex.sides && canSides(u) ? `
         <div class="setrow sides ${s.done?"done":""}">
           <span class="tiny muted">${si+1}</span>
           <div class="sidegrid">
             ${[["L","wl","rl"],["R","w","r"]].map(([lab,kw,kr]) => `
             <span class="lr">${lab}</span>
-            <div class="fieldwrap"><input class="field" type="text" inputmode="decimal" value="${s[kw]||""}" placeholder="0"
-                 data-sw="${xi}.${si}.${kw}"><span class="unit">${unitShort(u)}</span></div>
+            ${u === "sek" ? sideHoldBtn(ex, s, xi, si, kr) : `<div class="fieldwrap"><input class="field" type="text" inputmode="decimal" value="${s[kw]||""}" placeholder="0"
+                 data-sw="${xi}.${si}.${kw}"><span class="unit">${unitShort(u)}</span></div>`}
             <div class="fieldwrap wide"><input class="field" type="text" inputmode="numeric" value="${s[kr]||""}" placeholder="0"
-                 data-sr="${xi}.${si}.${kr}"><span class="unit">Wdh</span></div>`).join("")}
+                 data-sr="${xi}.${si}.${kr}"><span class="unit">${u === "sek" ? "Sek" : "Wdh"}</span></div>`).join("")}
           </div>
           <button class="tick ${s.done?"on":""}" data-tick="${xi}.${si}">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1520,12 +1538,12 @@ function openExerciseSheet(plan, j){
     <input class="txt" id="es" type="number" inputmode="numeric" value="${e.sets}">
     <label class="lbl" id="erl">${repsLabel(peUnit(e))}</label>
     <input class="txt" id="er" type="number" inputmode="numeric" value="${e.reps}">
-    <div id="sidesbox" style="${isWeight(peUnit(e)) ? "" : "display:none"}">
+    <div id="sidesbox" style="${canSides(peUnit(e)) ? "" : "display:none"}">
       <label class="toggle"><span><b style="font-weight:600">Links/rechts getrennt</b>
-        <div class="tiny muted">Pro Satz je Gewicht und Wdh. für links und rechts. Pause erst nach beiden Seiten.</div></span>
+        <div class="tiny muted">Pro Satz eigene Werte für links und rechts, bei Sek je Seite ein Timer. Pause erst nach beiden Seiten.</div></span>
         <input type="checkbox" id="esd" ${e.sides ? "checked" : ""}></label>
       <div id="erlbox" style="${e.sides ? "" : "display:none"}">
-        <label class="lbl">Wiederholungen links (leer = wie rechts)</label>
+        <label class="lbl">Wdh. bzw. Sekunden links (leer = wie rechts)</label>
         <input class="txt" id="erL" type="number" inputmode="numeric" value="${e.repsL || ""}" placeholder="${e.reps}">
       </div>
     </div>
@@ -1558,7 +1576,7 @@ function openExerciseSheet(plan, j){
       save();
       b.querySelectorAll("[data-u]").forEach(x => x.classList.toggle("on", x === btn));
       b.querySelector("#erl").textContent = repsLabel(btn.dataset.u);
-      b.querySelector("#sidesbox").style.display = isWeight(nu) ? "" : "none";
+      b.querySelector("#sidesbox").style.display = canSides(nu) ? "" : "none";
     });
     b.querySelector("#delex").onclick = () => {
       if(!confirm("Übung entfernen?")) return;
@@ -2070,15 +2088,31 @@ function bind(){
     const [x,s] = b.dataset.tick.split(".").map(Number);
     const set = D.active.exercises[x].sets[s];
     set.done = !set.done;
+    if(!set.done) delete set.held;
     save(); render();
     if(set.done) Rest.start(D.active.exercises[x].rest, D.active.exercises[x].name);
   });
 
   q("[data-hold]", b => b.onclick = () => {
     const key = b.dataset.hold;
-    const [x,si] = key.split(".").map(Number);
+    const [xs,ss,kr] = key.split("."), x = +xs, si = +ss;
     const ex = D.active.exercises[x];
     if(Rest.running && Rest.key === key){ Rest.stop(); return; }
+    if(kr){ /* links/rechts getrennt: Pause erst, wenn beide Seiten gehalten sind */
+      const sec = sideSecs(ex, ex.sets[si], kr);
+      Rest.start(sec, ex.name + " · Satz " + (si+1) + (kr === "rl" ? " · Links" : " · Rechts"), { mode: "work", key, onDone: () => {
+        const set = D.active && D.active.exercises[x] && D.active.exercises[x].sets[si];
+        if(!set) return;
+        if(!set[kr]) set[kr] = sec;
+        set.held = { ...(set.held || {}), [kr]: true };
+        const both = set.held.rl && set.held.r;
+        if(both) set.done = true;
+        save(); render();
+        if(both) Rest.start(ex.rest, ex.name);
+      }});
+      render();
+      return;
+    }
     const secs = ex.sets[si].r || ex.reps;
     Rest.start(secs, ex.name + " · Satz " + (si+1), { mode: "work", key, onDone: () => {
       if(!D.active || !D.active.exercises[x] || !D.active.exercises[x].sets[si]) return;
@@ -2104,7 +2138,7 @@ function bind(){
     const src = tpl && tpl.plan;
     const n = src ? src.sets : 3, reps = src ? src.reps : 10;
     unhide(name);
-    const sd = !!(src && src.sides && isWeight(unitOf(name)));
+    const sd = !!(src && src.sides && canSides(unitOf(name)));
     D.active.exercises.push({ name, unit: unitOf(name), target: n, reps, rest: src ? src.rest : 60,
       sides: sd, repsL: sd ? src.repsL : undefined,
       sets: prefillSets(name, n, reps, unitOf(name), sd, sd ? src.repsL : undefined) });

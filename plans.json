@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-15a",
-  "note": "Pallof Press jetzt mit Gewicht (kg bzw. Stufen) und links/rechts getrennt erfasst.",
+  "version": "2026-12-29a",
+  "note": "FIVE hintere Kette: eigener Timer für links und rechts.",
   "plans": [
     {
       "name": "Einheit A",
@@ -94,7 +94,8 @@
             "Pilates Stuhl hintere Kette",
             "FIVE"
           ],
-          "unit": "sek"
+          "unit": "sek",
+          "sides": true
         },
         {
           "name": "Dead Bug",
@@ -334,7 +335,7 @@
       ]
     },
     "FIVE hintere Kette": {
-      "text": "Gehaltene Positionen am FIVE-Gerät, je 20–45 Sek (Countdown in der App). Ruhig weiteratmen, nicht in den Schmerz ziehen. Becken neutral, Rippen unten – beim Vorlehnen nicht ins Hohlkreuz durchhängen.\n\nWarum: dehnt hintere Kette und Hüfte unter Kontrolle, ohne Last auf der Wirbelsäule – gegen die rechtsseitige Steifheit.",
+      "text": "Gehaltene Positionen am FIVE-Gerät, je Seite 20–45 Sek (eigener Countdown für links und rechts). Ruhig weiteratmen, nicht in den Schmerz ziehen. Becken neutral, Rippen unten – beim Vorlehnen nicht ins Hohlkreuz durchhängen.\n\nWarum: dehnt hintere Kette und Hüfte unter Kontrolle, ohne Last auf der Wirbelsäule – gegen die rechtsseitige Steifheit.",
       "cat": [
         "dehnen",
         "kette"
