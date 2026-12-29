@@ -1,17 +1,20 @@
 {
-  "version": "2026-12-29a",
-  "note": "FIVE hintere Kette: eigener Timer für links und rechts.",
+  "version": "2026-12-29b",
+  "note": "Aufwärmen rückenschonend (Rad, Katze ohne Kuh, Knie zur Brust, Kindhaltung, Rolle), Kreuzheben/Goblet Squat vorerst leichter, Klimmzüge optional in B. FIVE mit Timer links/rechts.",
   "plans": [
     {
       "name": "Einheit A",
       "subtitle": "Hintere Kette + Rumpf",
       "mobility": [
-        "Aufwärmen: 8–10 Min Stepper, Laufband oder Rad",
+        "Aufwärmen: 8–10 Min, vorerst am Rad",
+        "Pilates-Rolle – ca. 5 Min: Beine, Gesäß, oberer Rücken",
         "Hüftbeuger-Dehnung (halber Kniestand) – 60 Sek pro Seite, rechts 2 Durchgänge",
         "Beinpendel vor/zurück – 10× pro Seite",
         "Hüftkreisen – 8× pro Richtung",
         "Thoraxrotation sitzend – 10× pro Seite",
-        "Katze-Kuh – 8× langsam, unten nur bis neutral",
+        "Katze (ohne Kuh) – 8× langsam, zurück nur bis neutral",
+        "Knie zur Brust – 2 × 30 Sek",
+        "Kindhaltung – 30–45 Sek",
         "Chin Tucks – 2 × 10, je 5 Sek halten",
         "SCM-Dehnung links – 60 Sek"
       ],
@@ -124,12 +127,15 @@
       "name": "Einheit B",
       "subtitle": "Oberkörper + Schulter",
       "mobility": [
-        "Aufwärmen: 8–10 Min Stepper, Laufband oder Rad",
+        "Aufwärmen: 8–10 Min, vorerst am Rad",
+        "Pilates-Rolle – ca. 5 Min: Beine, Gesäß, oberer Rücken",
         "Hüftbeuger-Dehnung (halber Kniestand) – 60 Sek pro Seite, rechts 2 Durchgänge",
         "Beinpendel vor/zurück – 10× pro Seite",
         "Hüftkreisen – 8× pro Richtung",
         "Thoraxrotation sitzend – 10× pro Seite",
-        "Katze-Kuh – 8× langsam, unten nur bis neutral",
+        "Katze (ohne Kuh) – 8× langsam, zurück nur bis neutral",
+        "Knie zur Brust – 2 × 30 Sek",
+        "Kindhaltung – 30–45 Sek",
         "Chin Tucks – 2 × 10, je 5 Sek halten",
         "Brustöffnung an der Wand – 60 Sek",
         "SCM-Dehnung links – 60 Sek"
@@ -182,6 +188,18 @@
               ]
             }
           }
+        },
+        {
+          "name": "Klimmzug",
+          "sets": 2,
+          "reps": 2,
+          "rest": 90,
+          "aliases": [
+            "Klimmzüge",
+            "Klimmzug unterstützt",
+            "Assisted Pull Up",
+            "Pull Up"
+          ]
         },
         {
           "name": "Arnold Press",
@@ -247,13 +265,13 @@
   ],
   "info": {
     "Rumänisches Kreuzheben Langhantel": {
-      "text": "Rücken neutral, Becken „unter dir“, Hüfte nach hinten schieben. Oben endet die Bewegung durch Gesäßanspannung, nicht durch Zurücklehnen (Hohlkreuz). Nur so tief, wie die Hüfte sauber mitgeht. Meldet sich der Rücken mittig: Gewicht runter.\n\nWarum: kräftigt die steife hintere Kette, ohne die Lendenwirbelsäule zu überstrecken.",
+      "text": "Vorerst deutlich leichter. Nehmen die aktuellen Beschwerden dabei zu: weglassen, bis es abgeklärt ist.\n\nRücken neutral, Becken „unter dir“, Hüfte nach hinten schieben. Oben endet die Bewegung durch Gesäßanspannung, nicht durch Zurücklehnen (Hohlkreuz). Nur so tief, wie die Hüfte sauber mitgeht. Meldet sich der Rücken mittig: Gewicht runter.\n\nWarum: kräftigt die steife hintere Kette, ohne die Lendenwirbelsäule zu überstrecken.",
       "cat": [
         "kette"
       ]
     },
     "Goblet Squat": {
-      "text": "Aufrecht, Knie folgen den Zehen, Rippen unten. Nur so tief, wie das Becken nicht abkippt.\n\nWarum: Beinkraft mit aufrechtem Oberkörper, schult die Beckenkontrolle.",
+      "text": "Vorerst leichter. Nehmen die aktuellen Beschwerden dabei zu: weglassen.\n\nAufrecht, Knie folgen den Zehen, Rippen unten. Nur so tief, wie das Becken nicht abkippt.\n\nWarum: Beinkraft mit aufrechtem Oberkörper, schult die Beckenkontrolle.",
       "cat": [
         "beine",
         "rumpf"
@@ -335,7 +353,7 @@
       ]
     },
     "FIVE hintere Kette": {
-      "text": "Gehaltene Positionen am FIVE-Gerät, je Seite 20–45 Sek (eigener Countdown für links und rechts). Ruhig weiteratmen, nicht in den Schmerz ziehen. Becken neutral, Rippen unten – beim Vorlehnen nicht ins Hohlkreuz durchhängen.\n\nWarum: dehnt hintere Kette und Hüfte unter Kontrolle, ohne Last auf der Wirbelsäule – gegen die rechtsseitige Steifheit.",
+      "text": "Gehaltene Positionen am FIVE-Gerät, je Seite 20–45 Sek (eigener Countdown für links und rechts). Ruhig weiteratmen, nicht in den Schmerz ziehen. Becken neutral, Rippen unten – beim Vorlehnen nicht ins Hohlkreuz durchhängen. Positionen, die den unteren Rücken strecken, vorerst meiden.\n\nWarum: dehnt hintere Kette und Hüfte unter Kontrolle, ohne Last auf der Wirbelsäule – gegen die rechtsseitige Steifheit.",
       "cat": [
         "dehnen",
         "kette"
@@ -558,7 +576,7 @@
       ]
     },
     "Klimmzug": {
-      "text": "Erst Schulterblätter nach unten ziehen, dann hochziehen. Kein Schwung, kein Hohlkreuz, Kopf nicht nach vorn strecken. Ggf. mit Unterstützung (Band/Maschine).",
+      "text": "Optional – nur ab und an, wenn Zeit und Tagesform passen. Sonst einfach nicht abhaken. 1–2 Sätze à 2 aus dem toten Hang, nicht bis zum Versagen.\n\nErst Schulterblätter nach hinten-unten, dann ziehen. Beine leicht vorn, Gesäß fest, Rippen unten – kein Hohlkreuz. Brust zur Stange, Kinn nicht vorrecken, Schultern tief, in 3–4 Sek runter. Alternativ 3 Negative à 5 Sek.\n\nWeglassen bei Beschwerden im unteren Rücken, an der linken Halsseite oder wenn die aktuellen Beschwerden zunehmen.",
       "aliases": [
         "Klimmzüge",
         "Klimmzug unterstützt",
@@ -616,7 +634,7 @@
       ]
     },
     "Hüftbeuger-Dehnung": {
-      "text": "Halber Kniestand. Becken nach hinten kippen (Steißbein einrollen), Gesäß anspannen, leicht nach vorn schieben. Dehnung vorn in der Hüfte, nicht im Rücken. 60 Sek pro Seite, rechts 2 Durchgänge.\n\nWarum: wichtigste Dehnung gegen das Hohlkreuz – verkürzte Hüftbeuger ziehen das Becken nach vorn.",
+      "text": "Halber Kniestand. Becken nach hinten kippen (Steißbein einrollen), Gesäß anspannen, leicht nach vorn schieben. Dehnung vorn in der Hüfte, nicht im Rücken. Vorerst weniger tief, Becken konsequent eingerollt. 60 Sek pro Seite, rechts 2 Durchgänge.\n\nWarum: wichtigste Dehnung gegen das Hohlkreuz – verkürzte Hüftbeuger ziehen das Becken nach vorn.",
       "cat": [
         "hüfte",
         "dehnen"
@@ -628,7 +646,7 @@
       ]
     },
     "Katze-Kuh": {
-      "text": "Vierfüßlerstand. Rücken langsam rund machen (Katze), dann bis neutral strecken – nicht ins Hohlkreuz durchhängen. 8× langsam, mit der Atmung.\n\nWarum: bewegt die Lendenwirbelsäule sanft gegen die Reststeifigkeit.",
+      "text": "Vierfüßlerstand. Rücken langsam rund machen (Katze), dann nur zurück bis neutral. Die „Kuh“ (Durchhängen) vorerst weglassen. 8× langsam, mit der Atmung.\n\nWarum: bewegt die Lendenwirbelsäule sanft, ohne sie zu überstrecken.",
       "cat": [
         "hüfte",
         "rumpf"
@@ -636,7 +654,8 @@
       "unit": "seite",
       "aliases": [
         "Katze Kuh",
-        "Cat Cow"
+        "Cat Cow",
+        "Katze"
       ]
     },
     "Chin Tucks": {
@@ -773,7 +792,7 @@
       ]
     },
     "Kindhaltung": {
-      "text": "Knie auseinander, Gesäß zu den Fersen, Arme nach vorn, Stirn ablegen. 30–60 Sek ruhig in den unteren Rücken atmen.\n\nWarum: entlastet den unteren Rücken und streckt sanft die hintere Kette.",
+      "text": "Knie auseinander, Gesäß zu den Fersen, Arme nach vorn, Stirn ablegen. 30–45 Sek ruhig in den unteren Rücken atmen.\n\nWarum: entlastet den unteren Rücken und streckt sanft die hintere Kette.",
       "cat": [
         "dehnen",
         "hüfte"
@@ -808,7 +827,7 @@
       ]
     },
     "Aufwärmen": {
-      "text": "8–10 Min locker auf Stepper, Laufband oder Rad – leicht ins Schwitzen kommen, noch gut sprechen können. Schultern locker, nicht am Gerät hochziehen.\n\nWarum: wärmt Muskeln und Gelenke vor, die Mobilisation danach geht leichter und sicherer.",
+      "text": "8–10 Min locker, vorerst am Rad – leicht ins Schwitzen kommen, noch gut sprechen können. Schultern locker.\n\nWarum: Die leicht gebeugte Sitzhaltung entlastet den unteren Rücken; der Stepper begünstigt eher das Hohlkreuz.",
       "mobOnly": true,
       "aliases": [
         "Aufwärmen Cardio",
@@ -816,7 +835,7 @@
       ]
     },
     "Arnold Press": {
-      "text": "Beidarmig, sitzend mit Lehne oder stehend. Start: Kurzhanteln vor den Schultern, Handflächen zu dir. Beim Hochdrücken die Hände nach außen drehen, oben zeigen die Handflächen nach vorn; auf dem Weg zurück wieder eindrehen. Langsam und kontrolliert.\n\nWorauf achten: Schultern tief, nicht zu den Ohren ziehen; unten nicht nach vorn einrollen, Brust offen. Rumpf fest, Rippen unten – kein Hohlkreuz beim Drücken. Oben nicht ganz durchstrecken. Lieber etwas leichter als beim normalen Schulterdrücken.\n\nLinke Seite: In der App getrennt erfasst – links bewusst leichter. Früher lief Schulterdrücken nur rechts, um den SCM links zu schonen. Meldet sich links der Nacken, der Strang am Hals oder das Rauschen, links noch leichter nehmen oder wieder nur rechts drücken.\n\nWarum: die Drehung trainiert die Schulter über einen größeren Bewegungsweg (vordere und seitliche Schulter).",
+      "text": "Beidarmig, vorerst sitzend mit Rückenlehne. Start: Kurzhanteln vor den Schultern, Handflächen zu dir. Beim Hochdrücken die Hände nach außen drehen, oben zeigen die Handflächen nach vorn; auf dem Weg zurück wieder eindrehen. Langsam und kontrolliert.\n\nWorauf achten: Schultern tief, nicht zu den Ohren ziehen; unten nicht nach vorn einrollen, Brust offen. Rumpf fest, Rippen unten – kein Hohlkreuz beim Drücken. Oben nicht ganz durchstrecken. Lieber etwas leichter als beim normalen Schulterdrücken.\n\nLinke Seite: In der App getrennt erfasst – links bewusst leichter. Früher lief Schulterdrücken nur rechts, um den SCM links zu schonen. Meldet sich links der Nacken, der Strang am Hals oder das Rauschen, links noch leichter nehmen oder wieder nur rechts drücken.\n\nWarum: die Drehung trainiert die Schulter über einen größeren Bewegungsweg (vordere und seitliche Schulter).",
       "cat": [
         "drücken",
         "optik"
@@ -829,6 +848,26 @@
         "haltung"
       ],
       "aliases": []
+    },
+    "Knie zur Brust": {
+      "text": "Rückenlage, Kopf liegt. Beide Knie sanft zur Brust ziehen, 2 × 30 Sek, ruhig atmen.\n\nWarum: beugt die Lendenwirbelsäule sanft und entlastet sie. Beobachten: Geht es sich danach freier?",
+      "cat": [
+        "dehnen",
+        "hüfte"
+      ],
+      "unit": "sek",
+      "aliases": [
+        "Knie zur Brust im Liegen",
+        "Knie zur Brust ziehen"
+      ]
+    },
+    "Pilates-Rolle": {
+      "text": "Vor dem Training ca. 5 Min: Beine, Gesäß (rechts länger), oberer Rücken mit gestütztem Kopf. Je Bereich 30–60 Sek, langsam, ruhig atmen. Nicht direkt über den unteren Rücken rollen.\n\nWarum: lockert verhärtete Muskeln.",
+      "mobOnly": true,
+      "aliases": [
+        "Rolle",
+        "Faszienrolle"
+      ]
     }
   },
   "categories": [
